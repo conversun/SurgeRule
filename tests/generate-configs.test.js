@@ -82,7 +82,7 @@ test('Surge references standalone Claude and GPT rulesets before the shared AI r
   const config = readFileSync(new URL(files.surge, root), 'utf8');
   const rules = config.split('[Rule]\n')[1].split('\n[Host]')[0];
   const sharedAI = 'RULE-SET,https://ruleset.skk.moe/List/non_ip/ai.conf,AI,extended-matching';
-  const privateBase = 'https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/';
+  const privateBase = 'https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/';
   const claude = `RULE-SET,${privateBase}ai.list,Claude,extended-matching`;
   const gpt = `RULE-SET,${privateBase}gpt.list,GPT,extended-matching`;
 
@@ -124,7 +124,7 @@ test('one source renders native URLs, provider behavior, and policy names on all
   const qx = renderConfig(manifest, 'qx', templates.qx);
 
   expect(surge).toContain('DOMAIN-SET,https://ruleset.skk.moe/List/domainset/demo.conf,Proxy,extended-matching');
-  expect(surge).toContain('RULE-SET,https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/demo.list,Proxy,extended-matching');
+  expect(surge).toContain('RULE-SET,https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/demo.list,Proxy,extended-matching');
   expect(surge).toContain('DOMAIN-SET,https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Example/Example_Domain.list,Proxy,extended-matching');
   expect(surge).toContain('RULE-SET,https://example.com/surge.list,Proxy,extended-matching');
 
@@ -134,7 +134,7 @@ test('one source renders native URLs, provider behavior, and policy names on all
   });
   expect(clash['rule-providers'].private).toMatchObject({
     behavior: 'classical', format: 'text',
-    url: 'https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/demo.list',
+    url: 'https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/demo.list',
   });
   expect(clash['rule-providers'].native).toMatchObject({
     behavior: 'domain',
@@ -144,7 +144,7 @@ test('one source renders native URLs, provider behavior, and policy names on all
     behavior: 'classical', url: 'https://example.com/clash.yaml',
   });
   expect(qx).toContain('https://ruleset.skk.moe/List/domainset/demo.conf, tag=domainset, force-policy=Outside, update-interval=60, opt-parser=true, enabled=true');
-  expect(qx).toContain('https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/demo.list, tag=private, force-policy=Outside, update-interval=60, opt-parser=true, enabled=true');
+  expect(qx).toContain('https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/demo.list, tag=private, force-policy=Outside, update-interval=60, opt-parser=true, enabled=true');
   expect(qx).toContain('https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/QuantumultX/Example/Example_Domain.list, tag=native, force-policy=Outside, update-interval=60, opt-parser=false, enabled=true');
   expect(qx).toContain('https://example.com/qx.list, tag=custom, force-policy=Outside, update-interval=60, opt-parser=true, enabled=true');
 });

@@ -10,7 +10,7 @@ export const files = {
 
 const root = new URL('../', import.meta.url);
 const platforms = Object.keys(files);
-const privateBase = 'https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/';
+const privateBase = 'https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/';
 const blackmatrixBase = 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/';
 
 function applies(item, platform) {

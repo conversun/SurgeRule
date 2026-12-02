@@ -483,7 +483,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: "https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/check.list"
+    url: "https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/check.list"
     path: ./ruleset/Check.list
     interval: 172800
 
@@ -499,7 +499,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: "https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/steam.list"
+    url: "https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/steam.list"
     path: ./ruleset/Steam.list
     interval: 172800
 
@@ -547,7 +547,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: "https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/hkbank.list"
+    url: "https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/hkbank.list"
     path: ./ruleset/HKBank.list
     interval: 172800
 
@@ -727,7 +727,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: "https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/ali.list"
+    url: "https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/ali.list"
     path: ./ruleset/Alibaba-ASN.txt
     interval: 172800
 
@@ -735,7 +735,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: "https://fast.runapp.cc/https://raw.githubusercontent.com/conversun/SurgeRule/main/private/gia.list"
+    url: "https://cdn.jsdelivr.net/gh/conversun/SurgeRule@main/private/gia.list"
     path: ./ruleset/GIA-ASN.txt
     interval: 172800
 
