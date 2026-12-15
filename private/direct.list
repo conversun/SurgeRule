@@ -31,6 +31,10 @@ DOMAIN-SUFFIX,uhdnow.online
 DOMAIN,mlc.once.im
 DOMAIN,aaa.204cloud.com
 
+# lilyemby 影视站
+DOMAIN-SUFFIX,lilyemby.xyz
+DOMAIN-SUFFIX,lilyemby.com
+
 PROCESS-NAME,WeChat
 PROCESS-NAME,Feishu
 PROCESS-NAME,QQMusic
