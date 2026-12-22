@@ -34,6 +34,7 @@ DOMAIN,aaa.204cloud.com
 # lilyemby 影视站
 DOMAIN-SUFFIX,lilyemby.xyz
 DOMAIN-SUFFIX,lilyemby.com
+DOMAIN-SUFFIX,lilyemby.app
 
 PROCESS-NAME,WeChat
 PROCESS-NAME,Feishu
