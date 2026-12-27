@@ -3,5 +3,5 @@
 #!category=Ponte
 
 [Rule]
-IP-CIDR,192.168.1.0/24,DEVICE:MINIS,no-resolve
+IP-CIDR,192.168.5.0/24,DEVICE:MINIS,no-resolve
 IP-CIDR,192.168.100.0/24,DEVICE:ROG,no-resolve
