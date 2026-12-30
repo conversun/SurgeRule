@@ -50,13 +50,14 @@ module/                    # Surge extension modules (.sgmodule)
   jpark-qx.conf            #   JParking rules for Quantumult X
   ponte-server.sgmodule    #   Ponte LAN direct (uses template arguments)
   ponte-client.sgmodule    #   Ponte client config
+  tailscale-client.sgmodule #  Remote LAN via Tailnet; replaces ponte-client, needs TAILSCALE=true in surge-file.js
   private.sgmodule         #   MITM hostname additions
   hide-qbittorrent.sgmodule #  Hide BT client traffic in Replica
   lg.sgmodule              #   VIF excluded routes (LG ThinQ, casting)
 script/                    # Config generation and Sub-Store node injection
   generate-configs.mjs     #   Generates the three Custom_* configs; --check is read-only
   clash_proxy.js           #   Shared Clash node injection; COLLECTION and DNS_OVERRIDES arguments
-  surge-file.js            #   Public Surge file injection; collection/managed URL/SMM/Ponte arguments
+  surge-file.js            #   Public Surge file injection; collection/managed URL/SMM/Ponte/Tailscale arguments
   surge_proxy.js           #   Injects proxies into Surge (untracked — contains secrets)
 tests/                     # Bun generation and Sub-Store assembly regressions; no live subscriptions
 docs/                      # Reference documentation

@@ -145,6 +145,24 @@ test('Surge iOS keeps private Ponte rules in arguments and before base routing',
   expect(section(output, 'Proxy Group')).not.toMatch(/,\s*$/m);
 });
 
+test.each([true, 'true'])('Surge Tailscale adds a policy without joining groups or carrying credentials (%s)', async TAILSCALE => {
+  const base = await inject('surge-file.js', surgeBase, { MANAGED_URL: managedURL }, surgeNodes);
+  const output = await inject('surge-file.js', surgeBase, { MANAGED_URL: managedURL, TAILSCALE }, surgeNodes);
+  expect(base).not.toContain('Tailnet');
+  expect(section(output, 'Proxy').split('\n')[0]).toBe('Tailnet = tailscale, section-name=tailnet');
+  expect(section(output, 'Tailscale tailnet')).toBe('interactive-login = true');
+  for (const name of ['Proxy Group', 'Rule', 'MITM']) {
+    expect(section(output, name)).toBe(section(base, name));
+  }
+  const module = readFileSync(new URL('module/tailscale-client.sgmodule', root), 'utf8');
+  for (const rule of section(module, 'Rule').split('\n')) expect(rule.split(',')[2]).toBe('Tailnet');
+});
+
+test('Surge Tailscale rejects a collection node with the same name', async () => {
+  await expect(inject('surge-file.js', surgeBase, { MANAGED_URL: managedURL, TAILSCALE: true },
+    [{ ...nodes[1], name: 'Tailnet' }])).rejects.toThrow('Tailnet is already defined');
+});
+
 test('Surge empty collection does not append an empty member', async () => {
   const output = await inject('surge-file.js', surgeBase, { MANAGED_URL: managedURL }, []);
   expect(section(output, 'Proxy')).toBe('');

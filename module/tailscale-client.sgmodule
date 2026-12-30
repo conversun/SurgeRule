@@ -1,0 +1,7 @@
+#!name=Tailscale Client
+#!desc=通过两地路由器的 Tailscale 访问远程局域网，替代 Ponte Client（二选一）。需主配置已有 Tailnet 策略
+#!category=Tailscale
+
+[Rule]
+IP-CIDR,192.168.5.0/24,Tailnet,no-resolve
+IP-CIDR,192.168.100.0/24,Tailnet,no-resolve

@@ -4,12 +4,14 @@ const {
   MANAGED_URL,
   SMM = false,
   PONTE_RULES = '',
+  TAILSCALE = false,
 } = $arguments;
 
 if (typeof MANAGED_URL !== 'string' || !/^https?:\/\/\S+$/.test(MANAGED_URL)) {
   throw new Error('MANAGED_URL must be an HTTP(S) URL without whitespace');
 }
 const smmEnabled = SMM === true || SMM === 'true';
+const tailscaleEnabled = TAILSCALE === true || TAILSCALE === 'true';
 const raw = await produceArtifact({ type: 'collection', name: COLLECTION, platform: 'Surge' });
 const names = ProxyUtils.parse(raw).map((proxy) => proxy.name);
 
@@ -24,7 +26,11 @@ function updateSection(name, transform) {
     '\n\n' + $content.slice(end);
 }
 
-updateSection('Proxy', () => raw.trim());
+// Surge 模块不能定义策略，因此 Tailnet 在此注入；分流规则由 tailscale-client.sgmodule 提供。
+if (tailscaleEnabled && names.includes('Tailnet')) throw new Error('Tailnet is already defined in the collection');
+updateSection('Proxy', () => tailscaleEnabled
+  ? `Tailnet = tailscale, section-name=tailnet\n${raw.trim()}`
+  : raw.trim());
 updateSection('Proxy Group', (body) => {
   if (smmEnabled) {
     if (/^SMM\s*=/m.test(body)) throw new Error('SMM is already defined in the base config');
@@ -52,4 +58,8 @@ if (smmEnabled) {
   );
 }
 if (extraRules.length) updateSection('Rule', (body) => `${extraRules.join('\n')}\n${body}`);
+if (tailscaleEnabled) {
+  // 登录状态保存在各设备本地，配置中不含凭据。
+  $content = `${$content.trimEnd()}\n\n[Tailscale tailnet]\ninteractive-login = true\n`;
+}
 $content = `#!MANAGED-CONFIG ${MANAGED_URL} interval=86400\n${$content}`;

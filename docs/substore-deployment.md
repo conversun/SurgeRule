@@ -51,6 +51,12 @@
 - `PONTE_RULES`：默认空字符串。填原脚本的完整规则文本，多条使用实际换行。
   保留 `DEVICE:` 目标、网段及 `no-resolve`，在基础 `[Rule]` 前插入。
 
+- `TAILSCALE`：布尔值 `true` 或字符串 `"true"` 启用；默认关闭。
+  注入 `Tailnet` 策略和 `[Tailscale tailnet]` 段，不加入任何策略组，不含登录凭据。
+  Surge 模块不能定义策略，所以要先启用此参数并刷新配置，再启用 `module/tailscale-client.sgmodule`、
+  停用 `ponte-client.sgmodule`。每台设备在 Surge 中单独完成网页登录。
+  分段引入的 iOS 主配置需另加 `[Tailscale *]` 段，`#!include` 指向同一 URL（iOS 5.22+）。
+
 `MANAGED_URL`、Ponte 设备信息、私有 DNS 映射只留在服务器参数或私有备份中。
 现有 iOS 文件中的 `WG_*` 参数在本次读取的脚本中没有使用；迁移时仍保留，避免顺手删除私有设置。
 被忽略的 `script/surge_proxy.js` 不参与此次部署，也不要取消其忽略规则。
